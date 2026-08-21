@@ -40,3 +40,4 @@ Thumbs.db
 
 # Vite
 vite.config.*.timestamp-*
+supabase/.temp/

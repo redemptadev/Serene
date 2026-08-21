@@ -1,43 +1,102 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
 
 import Home from "./pages/Home";
-import Property from "./pages/Property";
 import Login from "./pages/login";
+import Signup from "./pages/Signup";
+import Property from "./pages/Property";
+import Booking from "./pages/Booking";
+import BookingSuccess from "./pages/BookingSuccess";
 import HostDashboard from "./pages/HostDashboard";
+import GuestDashboard from "./pages/GuestDashboard";
+import GuestProfile from "./pages/GuestProfile";
+import Account from "./pages/Account";
 import AddProperty from "./pages/Addproperty";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
 
-        <Route path="/property/:id" element={<Property />} />
-
-        <Route path="/login" element={<Login />} />
-
-        <Route path="/host/dashboard" element={<HostDashboard />} />
-
-        <Route path="/host/add-property" element={<AddProperty />} />
+        {/* PUBLIC */}
 
         <Route
-          path="*"
-          element={
-            <div
-              style={{
-                minHeight: "100vh",
-                display: "grid",
-                placeItems: "center",
-                fontFamily: "DM Sans, sans-serif",
-              }}
-            >
-              <div style={{ textAlign: "center" }}>
-                <h1>404</h1>
-                <p>Page not found.</p>
-              </div>
-            </div>
-          }
+          path="/"
+          element={<Home />}
         />
+
+        <Route
+          path="/login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/host-login"
+          element={<Login />}
+        />
+
+        <Route
+          path="/signup"
+          element={<Signup />}
+        />
+
+        <Route
+          path="/property/:id"
+          element={<Property />}
+        />
+
+        {/* GUEST BOOKING */}
+
+        <Route
+          path="/book/:propertyId"
+          element={<Booking />}
+        />
+
+        <Route
+          path="/booking-success/:bookingId"
+          element={<BookingSuccess />}
+        />
+
+        <Route
+          path="/invoice/:bookingId"
+          element={<BookingSuccess />}
+        />
+
+        <Route
+          path="/guest-dashboard"
+          element={<GuestDashboard />}
+        />
+
+        <Route
+          path="/guest-profile"
+          element={<GuestProfile />}
+        />
+
+        <Route
+          path="/profile"
+          element={<GuestProfile />}
+        />
+
+        <Route
+          path="/account"
+          element={<Account />}
+        />
+
+        {/* HOST */}
+
+        <Route
+          path="/host-dashboard"
+          element={<HostDashboard />}
+        />
+
+        <Route
+          path="/add-property"
+          element={<AddProperty />}
+        />
+
       </Routes>
     </BrowserRouter>
   );

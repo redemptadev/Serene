@@ -1,6 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { ArrowLeft, Save, Building2 } from "lucide-react";
+import { supabase } from "../lib/supabase";
 
-export default function AddProperty() {
+function AddProperty() {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+  const editId = searchParams.get("edit");
+  const isEditing = Boolean(editId);
+
+  const [loading, setLoading] = useState(false);
+  const [loadingProperty, setLoadingProperty] = useState(isEditing);
+  const [error, setError] = useState("");
+
   const [property, setProperty] = useState({
     name: "",
     location: "",
@@ -8,149 +21,450 @@ export default function AddProperty() {
     price: "",
     bedrooms: "",
     bathrooms: "",
+    guests: "",
+    type: "Villa",
+    image: "",
+    deposit: "",
   });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  useEffect(() => {
+    if (isEditing) {
+      // eslint-disable-next-line react-hooks/immutability
+      loadProperty();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editId]);
 
-    setProperty((prev) => ({
-      ...prev,
+  async function loadProperty() {
+    try {
+      setLoadingProperty(true);
+      setError("");
+
+      const { data, error: propertyError } = await supabase
+        .from("properties")
+        .select("*")
+        .eq("id", editId)
+        .single();
+
+      if (propertyError) {
+        throw propertyError;
+      }
+
+      setProperty({
+        name: data.name || "",
+        location: data.location || "",
+        description: data.description || "",
+        price: data.price || "",
+        bedrooms: data.bedrooms || "",
+        bathrooms: data.bathrooms || "",
+        guests: data.guests || "",
+        type: data.type || "Villa",
+        image: data.image || "",
+        deposit: data.deposit || "",
+      });
+    } catch (err) {
+      console.error("LOAD PROPERTY ERROR:", err);
+      setError(
+        err.message || "Unable to load this property."
+      );
+    } finally {
+      setLoadingProperty(false);
+    }
+  }
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+
+    setProperty((previous) => ({
+      ...previous,
       [name]: value,
     }));
-  };
+  }
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
 
-    console.log("Property submitted:", property);
+    setLoading(true);
+    setError("");
 
-    alert("Property saved successfully!");
-  };
+    try {
+      const {
+        data: sessionData,
+        error: sessionError,
+      } = await supabase.auth.getSession();
+
+      if (sessionError) {
+        throw sessionError;
+      }
+
+      const currentUser = sessionData?.session?.user;
+
+      if (!currentUser) {
+        navigate(
+          `/login?redirect=${encodeURIComponent(
+            isEditing
+              ? `/add-property?edit=${editId}`
+              : "/add-property"
+          )}`
+        );
+        return;
+      }
+
+      const { data: profile, error: profileError } =
+        await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", currentUser.id)
+          .maybeSingle();
+
+      if (profileError) {
+        throw profileError;
+      }
+
+      if (profile?.role?.toLowerCase() !== "host") {
+        throw new Error(
+          "Only host accounts can add or edit properties."
+        );
+      }
+
+      const propertyData = {
+        name: property.name.trim(),
+        location: property.location.trim(),
+        description: property.description.trim(),
+        price: Number(property.price),
+        bedrooms: Number(property.bedrooms),
+        bathrooms: Number(property.bathrooms),
+        guests: Number(property.guests),
+        type: property.type,
+        image: property.image.trim(),
+        deposit: Number(property.deposit || 0),
+      };
+
+      if (isEditing) {
+        const {
+          error: updateError,
+        } = await supabase
+          .from("properties")
+          .update(propertyData)
+          .eq("id", editId)
+          .eq("host_id", currentUser.id);
+
+        if (updateError) {
+          throw updateError;
+        }
+      } else {
+        const {
+          error: insertError,
+        } = await supabase
+          .from("properties")
+          .insert([
+            {
+              ...propertyData,
+              host_id: currentUser.id,
+            },
+          ]);
+
+        if (insertError) {
+          throw insertError;
+        }
+      }
+
+      navigate("/host-dashboard");
+    } catch (err) {
+      console.error("SAVE PROPERTY ERROR:", err);
+
+      setError(
+        err.message ||
+          "Unable to save the property."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (loadingProperty) {
+    return (
+      <div className="property-not-found">
+        <div>
+          <h2>Loading property...</h2>
+          <p>Please wait a moment.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-6 py-10">
-      <div className="mx-auto max-w-3xl">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-900">
-            Add New Property
+    <div className="property-page">
+      <header className="property-header">
+        <Link to="/" className="brand">
+          <div className="brand-mark">
+            <span>≈</span>
+            <span>≈</span>
+            <span>≈</span>
+          </div>
+
+          <div>
+            <div className="brand-name">
+              Coastal Haven
+            </div>
+
+            <div className="brand-subtitle">
+              HOST PORTAL
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          to="/host-dashboard"
+          className="back-home"
+          style={{
+            textDecoration: "none",
+          }}
+        >
+          <ArrowLeft size={16} />
+          Back to dashboard
+        </Link>
+      </header>
+
+      <main className="add-property-main">
+        <div className="add-property-heading">
+          <div className="section-label">
+            {isEditing
+              ? "EDIT PROPERTY"
+              : "NEW PROPERTY"}
+          </div>
+
+          <h1>
+            {isEditing ? (
+              <>
+                Update your
+                <br />
+                <em>property.</em>
+              </>
+            ) : (
+              <>
+                Add a new
+                <br />
+                <em>stay.</em>
+              </>
+            )}
           </h1>
 
-          <p className="mt-2 text-slate-500">
-            Add your BnB details to Coastal Haven.
+          <p>
+            {isEditing
+              ? "Update the details of your Coastal Haven property."
+              : "Add your BnB details so guests can discover and book your stay."}
           </p>
         </div>
 
+        {error && (
+          <div
+            className="auth-error"
+            style={{
+              marginBottom: "25px",
+            }}
+          >
+            {error}
+          </div>
+        )}
+
         <form
+          className="property-form"
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-2xl bg-white p-8 shadow-sm"
         >
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
-              Property Name
-            </label>
+          <div className="form-section">
+            <h2>Property details</h2>
 
-            <input
-              type="text"
-              name="name"
-              value={property.name}
-              onChange={handleChange}
-              placeholder="e.g. Ocean Breeze Villa"
-              required
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-600"
-            />
-          </div>
+            <div className="form-grid">
+              <div className="form-field full">
+                <label>PROPERTY NAME</label>
 
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
-              Location
-            </label>
+                <div className="auth-input">
+                  <Building2 size={18} />
 
-            <input
-              type="text"
-              name="location"
-              value={property.location}
-              onChange={handleChange}
-              placeholder="e.g. Kilifi, Kenya"
-              required
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-600"
-            />
-          </div>
+                  <input
+                    type="text"
+                    name="name"
+                    value={property.name}
+                    onChange={handleChange}
+                    placeholder="e.g. Ocean Breeze Villa"
+                    required
+                  />
+                </div>
+              </div>
 
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
-              Description
-            </label>
+              <div className="form-field">
+                <label>LOCATION</label>
 
-            <textarea
-              name="description"
-              value={property.description}
-              onChange={handleChange}
-              placeholder="Describe the property..."
-              rows="5"
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-600"
-            />
-          </div>
+                <div className="auth-input">
+                  <input
+                    type="text"
+                    name="location"
+                    value={property.location}
+                    onChange={handleChange}
+                    placeholder="e.g. Kilifi, Kenya"
+                    required
+                  />
+                </div>
+              </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
-                Price per Night
-              </label>
+              <div className="form-field">
+                <label>PROPERTY TYPE</label>
 
-              <input
-                type="number"
-                name="price"
-                value={property.price}
-                onChange={handleChange}
-                placeholder="KES"
-                required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-600"
-              />
+                <div className="auth-input">
+                  <select
+                    name="type"
+                    value={property.type}
+                    onChange={handleChange}
+                    required
+                  >
+                    <option value="Villa">
+                      Villa
+                    </option>
+
+                    <option value="Apartment">
+                      Apartment
+                    </option>
+
+                    <option value="Cottage">
+                      Cottage
+                    </option>
+
+                    <option value="House">
+                      House
+                    </option>
+
+                    <option value="BnB">
+                      BnB
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label>PRICE PER NIGHT</label>
+
+                <div className="auth-input">
+                  <input
+                    type="number"
+                    name="price"
+                    value={property.price}
+                    onChange={handleChange}
+                    placeholder="5000"
+                    min="0"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label>REQUIRED DEPOSIT</label>
+
+                <div className="auth-input">
+                  <input
+                    type="number"
+                    name="deposit"
+                    value={property.deposit}
+                    onChange={handleChange}
+                    placeholder="2000"
+                    min="0"
+                  />
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label>BEDROOMS</label>
+
+                <div className="auth-input">
+                  <input
+                    type="number"
+                    name="bedrooms"
+                    value={property.bedrooms}
+                    onChange={handleChange}
+                    placeholder="3"
+                    min="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label>BATHROOMS</label>
+
+                <div className="auth-input">
+                  <input
+                    type="number"
+                    name="bathrooms"
+                    value={property.bathrooms}
+                    onChange={handleChange}
+                    placeholder="2"
+                    min="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-field">
+                <label>MAXIMUM GUESTS</label>
+
+                <div className="auth-input">
+                  <input
+                    type="number"
+                    name="guests"
+                    value={property.guests}
+                    onChange={handleChange}
+                    placeholder="6"
+                    min="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-field full">
+                <label>PROPERTY IMAGE URL</label>
+
+                <div className="auth-input">
+                  <input
+                    type="url"
+                    name="image"
+                    value={property.image}
+                    onChange={handleChange}
+                    placeholder="https://..."
+                  />
+                </div>
+              </div>
+
+              <div className="form-field full">
+                <label>DESCRIPTION</label>
+
+                <textarea
+                  name="description"
+                  value={property.description}
+                  onChange={handleChange}
+                  placeholder="Describe the property, its amenities and what makes it special..."
+                  rows="6"
+                />
+              </div>
             </div>
-
-            <div>
-              <label className="mb-2 block text-sm font-medium text-slate-700">
-                Bedrooms
-              </label>
-
-              <input
-                type="number"
-                name="bedrooms"
-                value={property.bedrooms}
-                onChange={handleChange}
-                placeholder="3"
-                min="1"
-                required
-                className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-600"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="mb-2 block text-sm font-medium text-slate-700">
-              Bathrooms
-            </label>
-
-            <input
-              type="number"
-              name="bathrooms"
-              value={property.bathrooms}
-              onChange={handleChange}
-              placeholder="2"
-              min="1"
-              required
-              className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-600"
-            />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-700 py-3 font-semibold text-white transition hover:bg-blue-800"
+            className="auth-submit"
+            disabled={loading}
           >
-            Save Property
+            <Save size={17} />
+
+            {loading
+              ? "Saving..."
+              : isEditing
+              ? "Update property"
+              : "Save property"}
           </button>
         </form>
-      </div>
+      </main>
     </div>
   );
 }
+
+export default AddProperty;
