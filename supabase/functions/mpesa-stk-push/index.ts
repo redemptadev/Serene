@@ -90,7 +90,7 @@ Deno.serve(async (request) => {
         PhoneNumber: normalizedPhone,
         CallBackURL: callbackUrl,
         AccountReference: `CH-${String(bookingId).slice(0, 20)}`,
-        TransactionDesc: "Coastal Haven booking deposit",
+        TransactionDesc: "Find My BnB Kilifi booking deposit",
       }),
     });
     const result = await response.json();

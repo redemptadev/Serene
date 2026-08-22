@@ -47,7 +47,7 @@ function BookingSuccess() {
 
           <div>
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -121,7 +121,7 @@ function BookingSuccess() {
           >
             Your reservation has been
             successfully submitted to
-            Coastal Haven.
+            Find My BnB Kilifi.
           </p>
 
           {bookingId && (
@@ -161,7 +161,7 @@ function BookingSuccess() {
               }}
             >
               <div className="section-label">INVOICE</div>
-              <h3>{booking.properties?.name || "Coastal Haven stay"}</h3>
+              <h3>{booking.properties?.name || "Find My BnB Kilifi stay"}</h3>
               <p>{booking.properties?.location || "Kilifi, Kenya"}</p>
               <div className="deposit-info"><span>Check-in</span><strong>{booking.check_in}</strong></div>
               <div className="deposit-info"><span>Check-out</span><strong>{booking.check_out}</strong></div>

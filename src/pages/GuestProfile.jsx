@@ -365,7 +365,7 @@ function GuestProfile() {
 
           <p>
             We're getting your
-            Coastal Haven account
+            Find My BnB Kilifi account
             ready.
           </p>
         </div>
@@ -419,7 +419,7 @@ function GuestProfile() {
           <div>
 
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -524,7 +524,7 @@ function GuestProfile() {
 
           <p>
             Manage your account and
-            view your Coastal Haven
+            view your Find My BnB Kilifi
             stays.
           </p>
 
@@ -897,7 +897,7 @@ function GuestProfile() {
               <p>
                 You haven't made a
                 reservation with
-                Coastal Haven yet.
+                Find My BnB Kilifi yet.
               </p>
 
               <Link
@@ -980,7 +980,7 @@ function GuestProfile() {
 
                           <h3>
                             {property?.name ||
-                              "Coastal Haven Property"}
+                              "Find My BnB Kilifi Property"}
                           </h3>
 
                           <p>

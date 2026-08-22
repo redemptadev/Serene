@@ -164,7 +164,7 @@ function GuestDashboard() {
 
           <div>
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -259,7 +259,7 @@ function GuestDashboard() {
           </h1>
 
           <p>
-            View your Coastal Haven
+            View your Find My BnB Kilifi
             reservations and payments.
           </p>
         </div>
@@ -488,7 +488,7 @@ function GuestDashboard() {
 
                     <h3>
                       {property?.name ||
-                        "Coastal Haven"}
+                        "Find My BnB Kilifi"}
                     </h3>
 
                     <p

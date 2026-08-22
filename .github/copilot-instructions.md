@@ -1,10 +1,11 @@
 # GitHub Copilot instructions
 
+
 <!-- github-copilot-toolbox:mcp-skills-awareness-begin -->
 
 ### MCP & Skills awareness (GitHub Copilot Toolbox)
 
-_Last synced: 2026-08-18T11:50:14.798Z._
+_Last synced: 2026-08-22T08:16:43.598Z._
 
 - **Full report:** `.github/copilot-toolbox-mcp-skills-awareness.md` in this workspace (auto-overwritten on each scan). Use it as ground truth for configured servers and skill folders.
 - **MCP:** For **live tools**, use **Copilot Chat → Agent** and **trust/start** the right servers in the MCP UI.
@@ -13,7 +14,7 @@ _Last synced: 2026-08-18T11:50:14.798Z._
 
 #### Workspace MCP
 
-- `c:\Users\hp\OneDrive\Desktop\rina\.vscode\mcp.json` _(workspace: rina)_ — _file missing_
+- `c:\Users\hp\OneDrive\Desktop\Coastal-Haven-Project\.vscode\mcp.json` _(workspace: Coastal-Haven-Project)_ — _file missing_
 
 _No active workspace servers in mcp.json._
 

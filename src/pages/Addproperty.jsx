@@ -205,7 +205,7 @@ function AddProperty() {
 
           <div>
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -252,7 +252,7 @@ function AddProperty() {
 
           <p>
             {isEditing
-              ? "Update the details of your Coastal Haven property."
+              ? "Update the details of your Find My BnB Kilifi property."
               : "Add your BnB details so guests can discover and book your stay."}
           </p>
         </div>

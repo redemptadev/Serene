@@ -343,7 +343,7 @@ function HostDashboard() {
           </h2>
 
           <p>
-            We're getting your Coastal Haven
+            We're getting your Find My BnB Kilifi
             properties ready.
           </p>
         </div>
@@ -370,7 +370,7 @@ function HostDashboard() {
 
           <div>
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -449,7 +449,7 @@ function HostDashboard() {
           </h1>
 
           <p>
-            Manage your Coastal Haven
+            Manage your Find My BnB Kilifi
             properties, reservations
             and payments.
           </p>
@@ -616,7 +616,7 @@ function HostDashboard() {
               </h3>
 
               <p>
-                Add your first Coastal Haven
+                Add your first Find My BnB Kilifi
                 property to start receiving
                 bookings.
               </p>

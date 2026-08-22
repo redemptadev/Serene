@@ -319,7 +319,7 @@ function Home() {
 
           <div>
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -602,7 +602,7 @@ function Home() {
         <section className="intro">
 
           <div className="section-label">
-            WHY COASTAL HAVEN
+            WHY FIND MY BNB KILIFI
           </div>
 
           <h2>
@@ -1065,7 +1065,7 @@ function Home() {
             </h2>
 
             <p>
-              Coastal Haven was created
+              Find My BnB Kilifi was created
               for people who want to
               experience the coast
               differently. Not rushed.
@@ -1097,7 +1097,7 @@ function Home() {
         href="https://wa.me/254105845387"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with Coastal Haven on WhatsApp"
+        aria-label="Chat with Find My BnB Kilifi on WhatsApp"
       >
         <MessageCircle size={23} />
       </a>
@@ -1129,7 +1129,7 @@ function Home() {
               <div>
 
                 <div className="brand-name">
-                  Coastal Haven
+                  Find My BnB Kilifi
                 </div>
 
                 <div className="brand-subtitle">
@@ -1242,7 +1242,7 @@ function Home() {
         <div className="footer-bottom">
 
           <span>
-            © 2026 Coastal Haven BnB
+            © 2026 Find My BnB Kilifi
           </span>
 
           <span>

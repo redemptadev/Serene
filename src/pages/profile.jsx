@@ -247,7 +247,7 @@ function Profile() {
             }}
           >
             <ArrowLeft size={17} />
-            Back to Coastal Haven
+            Back to Find My BnB Kilifi
           </Link>
         </div>
       </div>
@@ -295,7 +295,7 @@ function Profile() {
 
           <div>
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -366,7 +366,7 @@ function Profile() {
           </h1>
 
           <p>
-            Manage your Coastal Haven
+            Manage your Find My BnB Kilifi
             account and reservations.
           </p>
 
@@ -547,7 +547,7 @@ function Profile() {
 
               <p>
                 Once you reserve a
-                Coastal Haven stay,
+                Find My BnB Kilifi stay,
                 your bookings will
                 appear here.
               </p>
@@ -633,7 +633,7 @@ function Profile() {
 
                           <h3>
                             {property?.name ||
-                              "Coastal Haven stay"}
+                              "Find My BnB Kilifi stay"}
                           </h3>
 
                           <p>
@@ -900,7 +900,7 @@ function Profile() {
                             {booking
                               .properties
                               ?.name ||
-                              "Coastal Haven stay"}
+                              "Find My BnB Kilifi stay"}
                           </strong>
 
                           <small

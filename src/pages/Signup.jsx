@@ -221,11 +221,11 @@ function Signup() {
           className="auth-back"
         >
           <ArrowLeft size={16} />
-          Back to Coastal Haven
+          Back to Find My BnB Kilifi
         </Link>
 
         <div className="section-label">
-          JOIN COASTAL HAVEN
+          JOIN FIND MY BNB KILIFI
         </div>
 
         <h1>

@@ -181,7 +181,7 @@ function Login() {
           className="auth-back"
         >
           <ArrowLeft size={16} />
-          Back to Coastal Haven
+          Back to Find My BnB Kilifi
         </Link>
 
         {/* LOGIN TYPE */}
@@ -285,7 +285,7 @@ function Login() {
         <p className="auth-intro">
           {isHostLogin
             ? "Sign in to manage your properties, bookings and payments."
-            : "Sign in to discover stays and manage your Coastal Haven bookings."}
+            : "Sign in to discover stays and manage your Find My BnB Kilifi bookings."}
         </p>
 
         {error && (

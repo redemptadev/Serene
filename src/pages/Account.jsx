@@ -185,7 +185,7 @@ function Account() {
 
           <p>
             We're getting your
-            Coastal Haven bookings
+            Find My BnB Kilifi bookings
             ready.
           </p>
         </div>
@@ -211,7 +211,7 @@ function Account() {
 
           <Link to="/">
             <ArrowLeft size={17} />
-            Back to Coastal Haven
+            Back to Find My BnB Kilifi
           </Link>
         </div>
       </div>
@@ -266,7 +266,7 @@ function Account() {
 
           <div>
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -523,7 +523,7 @@ function Account() {
 
               <p>
                 You haven't made a
-                Coastal Haven
+                Find My BnB Kilifi
                 reservation yet.
               </p>
 

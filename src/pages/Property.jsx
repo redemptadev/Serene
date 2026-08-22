@@ -99,7 +99,7 @@ function Property() {
 
           <Link to="/">
             <ArrowLeft size={17} />
-            Back to Coastal Haven
+            Back to Find My BnB Kilifi
           </Link>
         </div>
       </div>
@@ -120,7 +120,7 @@ function Property() {
 
           <div>
             <div className="brand-name">
-              Coastal Haven
+              Find My BnB Kilifi
             </div>
 
             <div className="brand-subtitle">
@@ -322,7 +322,7 @@ function Property() {
               <ShieldCheck size={14} />
 
               Your booking is protected through
-              Coastal Haven.
+              Find My BnB Kilifi.
             </div>
           </aside>
         </div>

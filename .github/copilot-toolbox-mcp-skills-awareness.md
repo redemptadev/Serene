@@ -1,6 +1,6 @@
 # GitHub Copilot Toolbox — MCP & Skills awareness
 
-_Generated: 2026-08-18T11:50:14.722Z_
+_Generated: 2026-08-22T08:16:43.570Z_
 
 ## How to use this report
 
@@ -13,9 +13,9 @@ _Generated: 2026-08-18T11:50:14.722Z_
 
 ## MCP — workspace
 
-Workspace `mcp.json` _(folder: rina)_
+Workspace `mcp.json` _(folder: Coastal-Haven-Project)_
 
-- **c:\Users\hp\OneDrive\Desktop\rina\.vscode\mcp.json** — _File missing_
+- **c:\Users\hp\OneDrive\Desktop\Coastal-Haven-Project\.vscode\mcp.json** — _File missing_
 
 _No active workspace servers in mcp.json._
 
