@@ -1,23 +1,33 @@
-# Find My BnB Kilifi
+# 🌊 Coastal Haven
 
-Find My BnB Kilifi is a React and Vite booking platform for discovering and managing stays in Kilifi.
+A modern, responsive website for **Coastal Haven**, designed to provide a welcoming digital experience for visitors and showcase the brand, services, and coastal atmosphere.
 
-## Local development
+## ✨ Overview
 
-```bash
-npm install
-npm run dev
-```
+Coastal Haven is a responsive web project built with a focus on:
 
-Available scripts:
+- 🌊 Clean, modern coastal-inspired design
+- 📱 Responsive layouts for mobile, tablet, and desktop
+- ⚡ Fast and smooth user experience
+- 🧭 Simple, intuitive navigation
+- 🎨 Consistent visual branding
+- ♿ Accessible and user-friendly interfaces
 
-- `npm run dev` starts the local development server.
-- `npm run build` creates a production build.
-- `npm run lint` checks the project with ESLint.
-- `npm run preview` serves the production build locally.
+## 🛠️ Built With
 
-## Project handover
+- **Frontend:** 
+- **Styling:**
+- **Deployment:** Vercel
+- **Version Control:** GitHub
 
-The application branding is **Find My BnB Kilifi**. Visible branding, browser metadata, package metadata, booking payment descriptions, and fallback copy use this name. Supabase configuration is read from the existing environment variables used by `src/lib/supabase.js`.
+## 📁 Project Structure
 
-The M-Pesa STK push function is located at `supabase/functions/mpesa-stk-push/index.ts` and requires its deployment environment secrets to be configured in Supabase.
+```text
+coastal-haven/
+├── public/          # Static assets
+├── src/             # Application source code
+├── components/      # Reusable UI components
+├── pages/           # Application pages
+├── styles/          # Global and component styles
+├── package.json     # Project dependencies and scripts
+└── README.md        # Project documentation
